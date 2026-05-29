@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Required training for US Wellness staff working the onsite Health Fair. Work through each self-guided module to prepare for the day of the event." />
+    <title>Health Fair Day of Event Training | US Wellness</title>
+    <style>
+      :root {
+        --bg: #f6f7fb;
+        --panel: #ffffff;
+        --ink: #1a2236;
+        --muted: #5b6478;
+        --accent: #0e7c66;
+        --accent-2: #14a085;
+        --accent-soft: #e6f5f1;
+        --warn: #b94a00;
+        --warn-soft: #fff3e6;
+        --danger: #b3261e;
+        --danger-soft: #fde8e7;
+        --info: #1d4ed8;
+        --info-soft: #e6edff;
+        --line: #e3e6ee;
+        --shadow: 0 2px 8px rgba(20, 30, 55, 0.06);
+        --radius: 10px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.55;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* ── Layout ── */
+      .app {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        background: #0f1b2e;
+        color: #d6dbe6;
+        padding: 24px 18px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+
+      .sidebar h1 {
+        font-size: 16px;
+        margin: 0 0 4px 0;
+        color: #fff;
+      }
+
+      .sidebar .sub {
+        font-size: 12px;
+        color: #8e98ad;
+        margin-bottom: 18px;
+      }
+
+      .progress-pill {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        color: #c8cee0;
+        display: inline-block;
+        margin-bottom: 22px;
+      }
+
+      .nav-section {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: #6f7a93;
+        margin: 18px 0 8px 4px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 8px;
+        color: #cfd5e3;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+      }
+
+      .nav-item.active {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .nav-item .num {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .nav-item.active .num {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      .nav-item .check {
+        margin-left: auto;
+        opacity: 0;
+        color: #93f3d8;
+        font-size: 14px;
+      }
+
+      .nav-item.done .check {
+        opacity: 1;
+      }
+
+      .oncall-card {
+        margin-top: 24px;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+      }
+
+      .oncall-card .lbl {
+        font-size: 11px;
+        color: #8e98ad;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .oncall-card .num {
+        font-size: 18px;
+        color: #fff;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+
+      .oncall-card .who {
+        font-size: 12px;
+        color: #aab2c5;
+        margin-top: 4px;
+      }
+
+      /* ── Main ── */
+      .main {
+        padding: 36px 48px 80px;
+        max-width: 980px;
+      }
+
+      .crumbs {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .h-title {
+        font-size: 30px;
+        font-weight: 700;
+        margin: 0 0 8px 0;
+      }
+
+      .lede {
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 760px;
+      }
+
+      .module-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 10px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      .grid-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin: 24px 0 4px;
+      }
+
+      .stat {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .stat .big {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .stat .lab {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+      }
+
+      h2 {
+        font-size: 20px;
+        margin: 32px 0 12px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 8px;
+      }
+
+      h3 {
+        font-size: 16px;
+        margin: 22px 0 8px;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .card .ico {
+        font-size: 22px;
+      }
+
+      .card h4 {
+        margin: 6px 0 8px;
+        font-size: 15px;
+      }
+
+      .card ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .card li {
+        margin: 4px 0;
+        font-size: 14px;
+      }
+
+      .callout {
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        margin: 16px 0;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        font-size: 14px;
+      }
+
+      .callout .icn {
+        font-size: 18px;
+        line-height: 1;
+        margin-top: 1px;
+      }
+
+      .callout.warn {
+        background: var(--warn-soft);
+        border-left: 4px solid var(--warn);
+        color: #5a2400;
+      }
+
+      .callout.danger {
+        background: var(--danger-soft);
+        border-left: 4px solid var(--danger);
+        color: #621310;
+      }
+
+      .callout.info {
+        background: var(--info-soft);
+        border-left: 4px solid var(--info);
+        color: #19306e;
+      }
+
+      .callout strong {
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      th,
+      td {
+        padding: 11px 14px;
+        text-align: left;
+        font-size: 14px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      th {
+        background: #f0f2f7;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--muted);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      ol.steps {
+        list-style: none;
+        counter-reset: step;
+        padding: 0;
+      }
+
+      ol.steps li {
+        counter-increment: step;
+        position: relative;
+        padding: 12px 12px 12px 52px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        margin-bottom: 10px;
+        font-size: 14px;
+        box-shadow: var(--shadow);
+      }
+
+      ol.steps li::before {
+        content: counter(step);
+        position: absolute;
+        left: 14px;
+        top: 13px;
+        width: 26px;
+        height: 26px;
+        background: var(--accent);
+        color: #fff;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      ol.steps li strong {
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      .station-hd {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 26px;
+      }
+
+      .station-hd .pill {
+        background: var(--accent-soft);
+        color: var(--accent);
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .supplies-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .supplies-grid div {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 13.5px;
+      }
+
+      .nav-foot {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 40px;
+      }
+
+      .btn {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .btn:hover {
+        background: var(--accent-2);
+      }
+
+      .btn.ghost {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* ── Modules: hide all, show active ── */
+      .module {
+        display: none;
+      }
+
+      .module.active {
+        display: block;
+        animation: fade 0.2s ease-in;
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ── Mobile ── */
+      @media (max-width: 880px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          position: relative;
+          height: auto;
+        }
+
+        .main {
+          padding: 22px;
+        }
+
+        .grid-stats,
+        .card-grid,
+        .supplies-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        .sidebar,
+        .nav-foot,
+        .modal-wrap,
+        .crumbs {
+          display: none !important;
+        }
+
+        .app {
+          display: block;
+        }
+
+        .main {
+          padding: 0;
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="app">
+
+      <!-- ══ SIDEBAR ══ -->
+      <aside class="sidebar">
+        <h1>US Wellness</h1>
+        <div class="sub">Health Fair · Day of Event Training</div>
+        <div class="progress-pill"><span id="progCount">0</span> of 6 complete</div>
+
+        <div class="nav-section">Navigation</div>
+        <div class="nav-item active" data-target="mod-home">
+          <span class="num">🏠</span> Quick Reference <span class="check">✓</span>
+        </div>
+
+        <div class="nav-section">Modules</div>
+        <div class="nav-item" data-target="mod-1"><span class="num">1</span> Event Overview <span class="check">✓</span></div>
+        <div class="nav-item" data-target="mod-2"><span class="num">2</span> Fitness Stations <span class="check">✓</span></div>
+        <div class="nav-item" data-target="mod-3"><span class="num">3</span> Arts &amp; Crafts <span class="check">✓</span></div>
+        <div class="nav-item" data-target="mod-4"><span class="num">4</span> Blood Pressure <span class="check">✓</span></div>
+        <div class="nav-item" data-target="mod-5"><span class="num">5</span> Wellness Trivia <span class="check">✓</span></div>
+        <div class="nav-item" data-target="mod-6"><span class="num">6</span> Vendor Partners <span class="check">✓</span></div>
+
+        <div class="oncall-card">
+          <div class="lbl">USW On-Call · Primary</div>
+          <div class="num">866-881-7607</div>
+          <div class="who">US Wellness support</div>
+        </div>
+
+        <div class="oncall-card">
+          <div class="lbl">Vendor Issues · Secondary</div>
+          <div class="num">301-641-3242</div>
+          <div class="who">Katya · US Wellness</div>
+        </div>
+
+        <div class="oncall-card">
+          <div class="lbl">Client Contacts</div>
+          <div class="who" style="margin-top: 6px; color: #fff; font-weight: 600;">Michelle Andrawis</div>
+          <div class="who">Annette Wells</div>
+          <div class="who">Mary Muscarella · Brown &amp; Brown</div>
+        </div>
+      </aside>
+
+      <!-- ══ MAIN ══ -->
+      <main class="main">
+
+        <!-- HOME / QUICK REFERENCE -->
+        <section class="module active" id="mod-home">
+          <div class="crumbs">Required Training · US Wellness</div>
+          <h1 class="h-title">Health Fair Day of Event</h1>
+          <p class="lede">Required training for US Wellness staff working the onsite Health Fair. Work through each self-guided module to prepare for the day of the event.</p>
+
+          <div class="grid-stats">
+            <div class="stat">
+              <div class="big">7</div>
+              <div class="lab">Stations to staff</div>
+            </div>
+            <div class="stat">
+              <div class="big">10:30a–1:30p</div>
+              <div class="lab">Event window</div>
+            </div>
+            <div class="stat">
+              <div class="big">Walk-in</div>
+              <div class="lab">No advance sign-ups</div>
+            </div>
+          </div>
+
+          <h2>Critical rules at a glance</h2>
+          <div class="card-grid">
+            <div class="card">
+              <div class="ico">📝</div>
+              <h4>Consent forms required</h4>
+              <ul>
+                <li>Cardio Kickboxing — collected before class</li>
+                <li>Tai Chi — collected before class</li>
+                <li>Blood Pressure — collected before screening</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="ico">🎁</div>
+              <h4>Wellness Trivia raffle</h4>
+              <ul>
+                <li>Spin wheel + answer correctly = entered</li>
+                <li>$25 or $50 e-gift card every 15 minutes</li>
+                <li>Grand prize: Galleri test (retail $949)</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="ico">📦</div>
+              <h4>End of event (1:30pm)</h4>
+              <ul>
+                <li>Chair massage goes until 2pm</li>
+                <li>Extra puzzles, legos, or painting supplies: leave with Michelle or Annette</li>
+                <li>UPS pickup? Leave 2 nutrition boxes with Michelle or Annette; otherwise, bring nutrition boxes to UPS</li>
+              </ul>
+            </div>
+          </div>
+
+          <h2>Event arrival schedule</h2>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 90px">Time</th>
+                <th>Who arrives</th>
+                <th>Names</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>9:00am</td>
+                <td>1 health fair manager</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>9:30am</td>
+                <td>4 massage therapists · 2 group fitness · 2 BP screeners · 2 arts/crafts admin · 1 trivia admin</td>
+                <td>
+                  <ul style="margin: 0; padding-left: 18px;">
+                    <li>Cardio Kickboxing: Fara Mcneil · 201-236-1000</li>
+                    <li>Tai Chi: Michael, AFA Martial Arts · 973-398-6525</li>
+                    <li>Blood Pressure: Alan Mason · 732-977-5525</li>
+                    <li>Blood Pressure: Gwendolyn Jones · 845-754-1887</li>
+                    <li>Relaxation: Tracy Petrowski · 973-870-2542</li>
+                    <li>Relaxation: Helena Skerker · 845-521-9061</li>
+                    <li>Wellness Trivia: Angela Garbarino · 912-660-7731</li>
+                    <li>Massage: Silk Grazzette</li>
+                    <li>Massage: Cheryl Huggins</li>
+                    <li>Massage: Laurie Ann Elkington</li>
+                    <li>Massage: Youssef Abdelrahman</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td>10:00am</td>
+                <td>3 nutrition staff arrive · Chair massage starts</td>
+                <td>
+                  <ul style="margin: 0; padding-left: 18px;">
+                    <li>Eating for Energy: Marissa Perrotta</li>
+                    <li>Serendipitea: Daria Piazza</li>
+                    <li>Build a Better Breakfast: Jessica Cording</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td>10:30am</td>
+                <td>Health fair starts</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>1:30pm</td>
+                <td>Health fair ends</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>2:00pm</td>
+                <td>Chair massage ends</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="nav-foot">
+            <span></span>
+            <button class="btn" onclick="goTo('mod-1')">Start: Event Overview →</button>
+          </div>
+        </section>
+
+        <!-- MODULE 1: EVENT OVERVIEW -->
+        <section class="module" id="mod-1">
+          <div class="module-tag">📋 Module 01</div>
+          <h1 class="h-title">Event Overview &amp; General Logistics</h1>
+          <p class="lede">The Health Fair is spread across multiple areas of the school. There are no USW-managed sign-ups in advance — all participation is walk-in. Staff filled out a survey to indicate arts &amp; crafts preferences so supplies are pre-stocked.</p>
+
+          <h2>Client contacts</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Michelle Andrawis</td><td>Primary client contact</td></tr>
+              <tr><td>Annette Wells</td><td>Client contact</td></tr>
+              <tr><td>Mary Muscarella</td><td>Brown &amp; Brown</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Station overview</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Station</th>
+                <th>Lead Staff</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Cardio Kickboxing</td><td>Fara Mcneil</td></tr>
+              <tr><td>Tai Chi</td><td>Michael (AFA Martial Arts)</td></tr>
+              <tr><td>Relaxation / Arts &amp; Crafts</td><td>Tracy Petrowski · Helena Skerker</td></tr>
+              <tr><td>Blood Pressure</td><td>Alan Mason · Gwendolyn Jones</td></tr>
+              <tr><td>Wellness Trivia</td><td>Angela Garbarino</td></tr>
+              <tr><td>Nutrition Awareness (vendor · Wellness Concepts)</td><td>Daria Piazza (Serendipitea) · Marissa Perrotta (Eating for Energy) · Jessica Cording (Build a Better Breakfast)</td></tr>
+              <tr><td>Chair Massage (vendor · Infinite Massage)</td><td>Silk Grazzette · Cheryl Huggins · Laurie Ann Elkington · Youssef Abdelrahman</td></tr>
+            </tbody>
+          </table>
+
+          <div class="nav-foot">
+            <button class="btn ghost" onclick="goTo('mod-home')">← Quick Reference</button>
+            <button class="btn" onclick="markDoneAndGo('mod-1', 'mod-2')">Next: Fitness Stations →</button>
+          </div>
+        </section>
+
+        <!-- MODULE 2: FITNESS STATIONS -->
+        <section class="module" id="mod-2">
+          <div class="module-tag">🥊 Module 02</div>
+          <h1 class="h-title">Fitness Stations — Cardio Kickboxing &amp; Tai Chi</h1>
+          <p class="lede">Two group fitness offerings run on the same 30-minute cadence: 10:30, 11:00, 11:30, 12:00, 12:30, and 1:00. Both must be welcoming to all abilities and require signed consent before participation.</p>
+
+          <div class="station-hd">
+            <span class="pill">Station</span>
+            <h2 style="border: none; margin: 0;">Cardio Kickboxing</h2>
+          </div>
+          <p><strong>Description:</strong> Fitness professional provides ~20-minute cardio kickboxing class every 30 minutes (10:30, 11, 11:30, 12, 12:30, 1pm). Classes include warm-up and cool-down. Class must be welcoming to all abilities. The fitness professional collects signed consent from all participants prior to the start of class.</p>
+          <p><strong>Staff:</strong> Fara Mcneil · 201-236-1000</p>
+          <h3>Supplies at station</h3>
+          <div class="supplies-grid">
+            <div>📝 Consent forms — 100</div>
+            <div>🖊️ Pens</div>
+          </div>
+
+          <div class="station-hd">
+            <span class="pill">Station</span>
+            <h2 style="border: none; margin: 0;">Tai Chi</h2>
+          </div>
+          <p><strong>Description:</strong> Fitness professional provides ~20-minute Tai Chi session every 30 minutes (10:30, 11, 11:30, 12, 12:30, 1pm). Sessions include gentle warm-up and cool-down, focusing on slow, flowing movements, balance, and relaxation. Welcoming to all abilities. Signed consent collected before each class.</p>
+          <p><strong>Staff:</strong> Michael from AFA Martial Arts · 973-398-6525</p>
+          <h3>Supplies at station</h3>
+          <div class="supplies-grid">
+            <div>📝 Consent forms — 100</div>
+            <div>🖊️ Pens</div>
+          </div>
+
+          <div class="callout warn">
+            <div class="icn">⚠️</div>
+            <div>
+              <strong>Consent is non-negotiable</strong>
+              No participant may begin a fitness session without a signed consent form on file. Keep completed forms organized by class time to support quick reference if needed.
+            </div>
+          </div>
+
+          <div class="nav-foot">
+            <button class="btn ghost" onclick="goTo('mod-1')">← Event Overview</button>
+            <button class="btn" onclick="markDoneAndGo('mod-2', 'mod-3')">Next: Arts &amp; Crafts →</button>
+          </div>
+        </section>
+
+        <!-- MODULE 3: ARTS & CRAFTS -->
+        <section class="module" id="mod-3">
+          <div class="module-tag">🎨 Module 03</div>
+          <h1 class="h-title">Relaxation / Arts &amp; Crafts Station</h1>
+          <p class="lede">A hands-on creative space where participants unwind by puzzling, painting, building, or creating. No artistic experience needed — just a chance to relax and be creative.</p>
+
+          <p><strong>Staff:</strong> Tracy Petrowski (973-870-2542) · Helena Skerker (845-521-9061)</p>
+
+          <h2>Activity inventory</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Qty pre-stocked</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Friendship bracelets</td><td>100</td></tr>
+              <tr><td>Lego packs</td><td>48</td></tr>
+              <tr><td>Mini puzzles</td><td>45</td></tr>
+              <tr><td>Canvas painting kits</td><td>90</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Supplies by activity</h2>
+
+          <h3>Friendship bracelets</h3>
+          <div class="supplies-grid">
+            <div>💎 Bead kits</div>
+            <div>✂️ 2 scissors</div>
+            <div>🍽️ Paper plates</div>
+            <div>🧵 Bracelet string</div>
+            <div>🎀 Washi tape</div>
+            <div>📜 Knot instructions</div>
+          </div>
+
+          <h3>Lego</h3>
+          <div class="supplies-grid">
+            <div>🧱 3 types of legos (4 boxes total)</div>
+            <div>🛍️ Ziplock bags</div>
+            <div>🍽️ Plates</div>
+          </div>
+
+          <h3>Puzzles</h3>
+          <div class="supplies-grid">
+            <div>🧩 Variety of puzzles</div>
+          </div>
+
+          <h3>Canvas painting</h3>
+          <div class="supplies-grid">
+            <div>🥤 Plastic cups (for water)</div>
+            <div>🧻 Paper towels</div>
+            <div>🖼️ Canvas kits</div>
+            <div>💧 Water pitchers — 2</div>
+          </div>
+
+          <div class="callout info">
+            <div class="icn">📦</div>
+            <div>
+              <strong>At 1:30pm</strong>
+              Leave any unused puzzles, canvas painting kits, and legos with either Michelle or Annette. <strong>Friendship bracelet supplies must be returned to USW</strong> (they are not individually packaged). Other supplies (ziplock bags, plates) may be left at the school or kept — no need to ship these back. <strong>Confirm with Michelle or Annette whether they have a regular UPS pickup:</strong> nutrition staff do not bring boxes to UPS and will leave them at school — if there is a pickup, leave ONLY the 2 nutrition boxes; if not, bring them to UPS with the rest of the USW supplies.
+            </div>
+          </div>
+
+          <div class="nav-foot">
+            <button class="btn ghost" onclick="goTo('mod-2')">← Fitness Stations</button>
+            <button class="btn" onclick="markDoneAndGo('mod-3', 'mod-4')">Next: Blood Pressure →</button>
+          </div>
+        </section>
+
+        <!-- MODULE 4: BLOOD PRESSURE -->
+        <section class="module" id="mod-4">
+          <div class="module-tag">🩺 Module 04</div>
+          <h1 class="h-title">Blood Pressure Screening</h1>
+          <p class="lede">Onsite blood pressure screenings give participants a quick read on their heart health. Staff take readings, explain results, and offer general wellness education. Screenings are confidential, quick, and welcoming for all participants.</p>
+
+          <p><strong>Staff:</strong> Alan Mason (732-977-5525) · Gwendolyn Jones (845-754-1887)</p>
+
+          <h2>Station supplies</h2>
+          <div class="supplies-grid">
+            <div>📝 Consent forms — 90</div>
+            <div>📄 Results forms — 90</div>
+            <div>🖊️ Pens</div>
+            <div>🩹 3 regular BP cuffs</div>
+            <div>🩹 3 XL BP cuffs</div>
+            <div>🩺 3 stethoscopes</div>
+            <div>🧤 Gloves — 90 (total participants)</div>
+            <div>🟦 2 table covers</div>
+            <div>📊 Event data cover</div>
+            <div>🧴 Hand sanitizer — 2</div>
+            <div>🪟 Privacy screens — 3</div>
+          </div>
+
+          <h2>Standard flow at the station</h2>
+          <ol class="steps">
+            <li>
+              <strong>Greet participant</strong>
+              Offer a chair, explain the process, and confirm they are comfortable proceeding.
+            </li>
+            <li>
+              <strong>Collect signed consent</strong>
+              Required before any reading is taken. Keep completed consents stacked at the station.
+            </li>
+            <li>
+              <strong>Choose the correct cuff size</strong>
+              Regular (3 available) or XL (3 available) — fit matters for accuracy.
+            </li>
+            <li>
+              <strong>Take a manual reading</strong>
+              Use stethoscope and cuff. Allow participant to rest a moment before measuring.
+            </li>
+            <li>
+              <strong>Record on the results form</strong>
+              Document systolic/diastolic on the participant's results form (90 forms supplied).
+            </li>
+            <li>
+              <strong>Educate, do not diagnose</strong>
+              Explain what the numbers mean at a general wellness level. Encourage follow-up with their physician if elevated.
+            </li>
+            <li>
+              <strong>Confidentiality</strong>
+              Use the 3 privacy screens to maintain visual privacy. Do not say results aloud where others can hear.
+            </li>
+            <li>
+              <strong>Sanitize</strong>
+              Use hand sanitizer between participants; change gloves as appropriate.
+            </li>
+          </ol>
+
+          <div class="callout warn">
+            <div class="icn">🔒</div>
+            <div>
+              <strong>Privacy first</strong>
+              Three privacy screens are provided specifically for this station — use them. Treat every reading like a private clinical interaction.
+            </div>
+          </div>
+
+          <div class="nav-foot">
+            <button class="btn ghost" onclick="goTo('mod-3')">← Arts &amp; Crafts</button>
+            <button class="btn" onclick="markDoneAndGo('mod-4', 'mod-5')">Next: Wellness Trivia →</button>
+          </div>
+        </section>
+
+        <!-- MODULE 5: WELLNESS TRIVIA -->
+        <section class="module" id="mod-5">
+          <div class="module-tag">🎯 Module 05</div>
+          <h1 class="h-title">Wellness Trivia</h1>
+          <p class="lede">The trivia wheel drives engagement and feeds the raffle. Participants answer to enter the drawing, with gift-card winners every 15 minutes and a Galleri grand prize.</p>
+
+          <div class="station-hd">
+            <span class="pill">USW Staffed</span>
+            <h2 style="border: none; margin: 0;">Wellness Trivia</h2>
+          </div>
+          <p><strong>Description:</strong> Participants spin the wheel and must answer a question correctly to be entered into the raffle drawing. Winners are drawn every 15 minutes for a $25 or $50 e-gift card. The grand prize winner receives a <strong>Galleri early-detection cancer test</strong>, retailing for $949.</p>
+          <p><strong>Staff:</strong> Angela Garbarino · 912-660-7731</p>
+
+          <h3>Station supplies</h3>
+          <div class="supplies-grid">
+            <div>🎡 Wellness wheel</div>
+            <div>❓ Trivia questions</div>
+            <div>📋 Raffle sign-up sheet</div>
+            <div>🏆 Raffle prize winner sheet</div>
+            <div>📦 Empty Galleri box (display only)</div>
+            <div>📄 Galleri test handout</div>
+            <div>🟦 Table cover</div>
+          </div>
+
+          <div class="callout info">
+            <div class="icn">🎁</div>
+            <div>
+              <strong>Raffle cadence</strong>
+              Draw $25 or $50 e-gift card winners every 15 minutes throughout the event. Names are numbered, so you can use a random number generator to pick the number. Add winners' names and contact information to the raffle prize winner sheet. The Galleri grand prize is announced near the end of the fair. The Galleri box on display is empty — for visual reference only.
+            </div>
+          </div>
+
+          <h2>About the Galleri test — staff education</h2>
+          <p>The grand prize is a <strong>Galleri® multi-cancer early detection (MCED) test</strong> by GRAIL. Use these points to raise awareness — you are educating, not giving medical advice.</p>
+          <ul>
+            <li><strong>What it is:</strong> a single blood-draw screening test that can detect a signal shared by <strong>50+ types of cancer</strong> before symptoms appear. It screens — it does not diagnose.</li>
+            <li><strong>Why it matters:</strong> about <strong>70% of cancer deaths</strong> come from cancers with no recommended screening. Galleri is especially sensitive to deadly, hard-to-catch cancers like pancreatic, liver, and ovarian, and can roughly seven-fold increase cancers detected when added to standard screening.</li>
+            <li><strong>How it works:</strong> cancer cells shed DNA into the blood; Galleri reads its methylation patterns and, if a signal is found, predicts the likely origin with ~93% accuracy to guide next steps.</li>
+            <li><strong>Who it's for:</strong> adults at elevated risk, such as those <strong>age 35+</strong>. Used <strong>in addition to</strong> regular screenings (mammogram, colonoscopy, etc.), never instead of them. Prescription only.</li>
+          </ul>
+
+          <div class="callout warn">
+            <div class="icn">⚠️</div>
+            <div>
+              <strong>Keep it accurate</strong>
+              Galleri is a screening test, not a diagnosis — a "Cancer Signal Detected" result needs confirmatory testing. It doesn't detect all cancers; false positives and negatives occur, and "No Cancer Signal Detected" does not rule out cancer. Not for those pregnant, age 21 or under, or in active treatment. Performed in a CLIA-certified lab; not FDA-approved. Direct all medical questions to a healthcare provider.
+            </div>
+          </div>
+
+          <div class="nav-foot">
+            <button class="btn ghost" onclick="goTo('mod-4')">← Blood Pressure</button>
+            <button class="btn" onclick="markDoneAndGo('mod-5', 'mod-6')">Next: Vendor Partners →</button>
+          </div>
+        </section>
+
+        <!-- MODULE 6: VENDOR PARTNERS -->
+        <section class="module" id="mod-6">
+          <div class="module-tag">🤝 Module 06</div>
+          <h1 class="h-title">Vendor Partners — Nutrition &amp; Chair Massage</h1>
+          <p class="lede">The nutrition and chair-massage stations are run by partner vendors who need light coordination on arrival, power, and waste.</p>
+
+          <div class="station-hd">
+            <span class="pill">Vendor</span>
+            <h2 style="border: none; margin: 0;">Nutrition Awareness Station</h2>
+          </div>
+          <p>Three vendor-led nutrition micro-stations, each with named staff:</p>
+          <ul>
+            <li><strong>Serendipitea</strong> — Daria Piazza</li>
+            <li><strong>Eating for Energy</strong> — Marissa Perrotta</li>
+            <li><strong>Build a Better Breakfast</strong> — Jessica Cording</li>
+          </ul>
+          <p><strong>Arrival:</strong> 30 minutes before event start (10:00am).</p>
+
+          <div class="callout danger">
+            <div class="icn">📞</div>
+            <div>
+              <strong>If there is an issue or concern with staff</strong>
+              Call <strong>USW On-Call (Primary): 866-881-7607</strong> first. For vendor staff issues, Katya is secondary: 301-641-3242.
+            </div>
+          </div>
+
+          <h3>Coordination needs</h3>
+          <div class="supplies-grid">
+            <div>📦 2 boxes shipped to Michelle / Annette (Eating for Energy &amp; Serendipitea combined)</div>
+            <div>🔌 2 extension cords</div>
+            <div>🗑️ 3 trash cans with bags</div>
+            <div>⚡ Serendipitea &amp; Eating for Energy need outlet access</div>
+          </div>
+
+          <div class="station-hd">
+            <span class="pill">Vendor</span>
+            <h2 style="border: none; margin: 0;">Chair Massage</h2>
+          </div>
+          <p><strong>No supplies required from USW.</strong></p>
+          <p><strong>Staff:</strong> Silk Grazzette · Cheryl Huggins · Laurie Ann Elkington · Youssef Abdelrahman</p>
+          <p><strong>Hours:</strong> Chair massage starts at 10:00am and runs until 2:00pm (30 minutes past the main event end).</p>
+
+          <div class="callout danger">
+            <div class="icn">📞</div>
+            <div>
+              <strong>If there is an issue or concern with staff</strong>
+              Call <strong>USW On-Call (Primary): 866-881-7607</strong> first. For vendor staff issues, Katya is secondary: 301-641-3242.
+            </div>
+          </div>
+
+          <div class="nav-foot">
+            <button class="btn ghost" onclick="goTo('mod-5')">← Wellness Trivia</button>
+            <button class="btn" onclick="markDoneAndGo('mod-6', 'mod-home')">Finish ↩ Quick Reference</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <script>
+      // ── Navigation ──
+      const navItems = document.querySelectorAll('.nav-item');
+      const modules = document.querySelectorAll('.module');
+      const completed = new Set();
+
+      navItems.forEach(item => {
+        item.addEventListener('click', () => goTo(item.dataset.target));
+      });
+
+      function goTo(id) {
+        modules.forEach(m => m.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        navItems.forEach(n => n.classList.toggle('active', n.dataset.target === id));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function markDoneAndGo(currentId, nextId) {
+        if (!completed.has(currentId)) {
+          completed.add(currentId);
+          const navItem = document.querySelector(`.nav-item[data-target="${currentId}"]`);
+          if (navItem) navItem.classList.add('done');
+          const homeItem = document.querySelector('.nav-item[data-target="mod-home"]');
+          if (homeItem && !completed.has('mod-home')) {
+            completed.add('mod-home');
+            homeItem.classList.add('done');
+          }
+          document.getElementById('progCount').textContent = completed.size;
+        }
+        goTo(nextId);
+      }
+    </script>
+
+  </body>
+</html>
